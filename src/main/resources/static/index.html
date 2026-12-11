@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>KasKita - Kas organisasi mahasiswa</title>
+    <meta name="description" content="KasKita: website kas organisasi mahasiswa yang transparan. Pantau saldo, pengeluaran, donasi, dan status iuran anggota.">
+    <meta name="theme-color" content="#14403A">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#view">Lewati ke konten utama</a>
+
+    <!-- ===== Halaman login ===== -->
+    <section id="login-screen" class="login" hidden>
+        <div class="login-hero">
+            <div class="brand brand-light">
+                <span class="brand-mark" data-icon="wallet"></span>
+                <span><strong>KasKita</strong><small>Kas organisasi mahasiswa</small></span>
+            </div>
+            <div class="login-hero-body">
+                <p class="eyebrow eyebrow-lime">Terbuka · Rapi · Tepercaya</p>
+                <h1>Kas organisasi, transparan untuk semua.</h1>
+                <p class="hero-lead">Satu tempat untuk mengikuti setiap pemasukan, pengeluaran, dan pembayaran iuran organisasi.</p>
+                <div class="hero-cards">
+                    <div class="hero-card"><span data-icon="wallet"></span><strong>Saldo terkini</strong><small>Ketahui posisi kas organisasi dengan jelas.</small></div>
+                    <div class="hero-card"><span data-icon="receipt"></span><strong>Rincian pengeluaran</strong><small>Lihat penggunaan dana dan bukti pencatatannya.</small></div>
+                    <div class="hero-card"><span data-icon="users"></span><strong>Status iuran</strong><small>Periksa pembayaran setiap periode dengan mudah.</small></div>
+                </div>
+            </div>
+        </div>
+        <div class="login-panel">
+            <div class="login-inner">
+                <div class="brand brand-dark login-brand-mobile">
+                    <span class="brand-mark" data-icon="wallet"></span>
+                    <span><strong>KasKita</strong><small>Kas organisasi mahasiswa</small></span>
+                </div>
+
+                <div id="login-choose">
+                    <p class="eyebrow">Pilih akses</p>
+                    <h2 class="login-title">Selamat datang di KasKita</h2>
+                    <p class="muted">Masuk sesuai peran untuk melihat informasi kas organisasi.</p>
+                    <div class="role-list">
+                        <button type="button" class="role-card" data-role="ADMIN">
+                            <span class="role-ic role-ic-dark" data-icon="settings"></span>
+                            <span class="role-text"><strong>Masuk sebagai Admin</strong><small>Kelola iuran, transaksi, dan anggota</small></span>
+                            <span data-icon="chevron-right"></span>
+                        </button>
+                        <button type="button" class="role-card" data-role="ANGGOTA">
+                            <span class="role-ic role-ic-lime" data-icon="eye"></span>
+                            <span class="role-text"><strong>Masuk sebagai Anggota</strong><small>Lihat laporan kas dan status iuran</small></span>
+                            <span data-icon="chevron-right"></span>
+                        </button>
+                    </div>
+                    <p class="login-foot">KasKita · Kas organisasi mahasiswa</p>
+                </div>
+
+                <form id="login-form" hidden novalidate>
+                    <button type="button" id="login-back" class="link-back"><span data-icon="chevron-left"></span> Ganti peran</button>
+                    <p class="eyebrow" id="login-role-label">Admin</p>
+                    <h2 class="login-title" id="login-form-title">Masuk sebagai Admin</h2>
+                    <div class="field">
+                        <label for="login-username">Username</label>
+                        <input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+                    </div>
+                    <div class="field">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                    </div>
+                    <p id="login-error" class="form-error" role="alert" hidden></p>
+                    <button type="submit" id="login-submit" class="btn btn-primary btn-block">Masuk</button>
+                    <div id="login-demo" class="demo-box" hidden></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Aplikasi (setelah login) ===== -->
+    <div id="app" class="shell" hidden>
+        <aside class="sidebar">
+            <div class="brand brand-dark">
+                <span class="brand-mark" data-icon="wallet"></span>
+                <span><strong>KasKita</strong><small>Kas organisasi mahasiswa</small></span>
+            </div>
+            <nav id="side-nav" class="side-nav" aria-label="Menu utama"></nav>
+            <div id="side-user" class="side-user"></div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="topbar-inner">
+                    <div>
+                        <h1 id="page-title">Beranda</h1>
+                        <p id="page-sub" class="muted"></p>
+                    </div>
+                    <button type="button" id="user-chip" class="user-chip" aria-haspopup="dialog"></button>
+                </div>
+            </header>
+            <main id="view" class="view" tabindex="-1"></main>
+        </div>
+
+        <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi utama"></nav>
+    </div>
+
+    <div id="overlay-root"></div>
+    <div id="toast-root" aria-live="polite"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
